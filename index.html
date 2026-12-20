@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///D:/Users/Admin/Desktop/deepseek_html_20261015_935a5e.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全国政府网站导航</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ============ 主题变量 ============ */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #fafbfc;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --primary: #2563eb;
+  --primary-text: #ffffff;
+  --border: #e5e7eb;
+  --hover: #eff6ff;
+  --danger: #ef4444;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.06);
+  --radius: 8px;
+}
+[data-theme="2"] {
+  --bg: #0f172a; --surface: #1e293b; --surface-2: #273449;
+  --text: #e2e8f0; --text-muted: #94a3b8;
+  --primary: #38bdf8; --primary-text: #0f172a;
+  --border: #334155; --hover: #1e3a5f;
+  --danger: #f87171;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.3);
+}
+[data-theme="3"] {
+  --bg: #fef6ee; --surface: #ffffff; --surface-2: #fff8f0;
+  --text: #4a2c17; --text-muted: #a0674a;
+  --primary: #ea580c; --primary-text: #ffffff;
+  --border: #fcd9b6; --hover: #ffedd5;
+  --danger: #dc2626;
+  --shadow: 0 1px 3px rgba(234,88,12,0.1);
+  --shadow-lg: 0 4px 16px rgba(234,88,12,0.08);
+}
+[data-theme="4"] {
+  --bg: #f0fdf4; --surface: #ffffff; --surface-2: #f7fef9;
+  --text: #14532d; --text-muted: #4d7c5c;
+  --primary: #16a34a; --primary-text: #ffffff;
+  --border: #bbf7d0; --hover: #dcfce7;
+  --danger: #dc2626;
+  --shadow: 0 1px 3px rgba(22,163,74,0.1);
+  --shadow-lg: 0 4px 16px rgba(22,163,74,0.08);
+}
+[data-theme="5"] {
+  --bg: #faf5ff; --surface: #ffffff; --surface-2: #fdf4ff;
+  --text: #3b0764; --text-muted: #7e5b96;
+  --primary: #9333ea; --primary-text: #ffffff;
+  --border: #e9d5ff; --hover: #f3e8ff;
+  --danger: #dc2626;
+  --shadow: 0 1px 3px rgba(147,51,234,0.1);
+  --shadow-lg: 0 4px 16px rgba(147,51,234,0.08);
+}
+
+body {
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s, color 0.3s;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ 顶栏 ============ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.brand-text { color: var(--text); letter-spacing: 0.5px; }
+
+.clock { flex: 1; display: flex; justify-content: center; min-width: 180px; }
+
+.controls { display: flex; gap: 8px; }
+.ctrl-btn {
+  padding: 8px 15px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ctrl-btn:hover {
+  background: var(--hover);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+/* ============ 编辑锁定 ============ */
+/* 锁定状态：隐藏所有编辑按钮 */
+body[data-edit="locked"] .mini.edit { display: none; }
+
+#lock-btn.is-locked { color: var(--text-muted); }
+#lock-btn.is-locked:hover { color: var(--primary); }
+#lock-btn.is-unlocked {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--hover);
+  font-weight: 600;
+}
+#lock-icon { font-size: 14px; line-height: 1; }
+
+/* ============ 时钟 5 种样式 ============ */
+.c1 { font-size: 14px; color: var(--text-muted); font-family: ui-monospace, monospace; letter-spacing: 0.5px; }
+.c2 { font-size: 26px; font-weight: 700; color: var(--primary); font-family: ui-monospace, monospace; letter-spacing: 2px; }
+.c3 { font-size: 12.5px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+.c3 .time { font-size: 19px; font-weight: 600; color: var(--text); font-family: ui-monospace, monospace; }
+.c4 { display: flex; gap: 10px; align-items: baseline; }
+.c4 .date { font-size: 12.5px; color: var(--text-muted); }
+.c4 .time { font-size: 21px; font-weight: 700; color: var(--primary); font-family: ui-monospace, monospace; }
+.c5 { font-size: 28px; font-weight: 200; color: var(--text); font-family: ui-monospace, monospace; letter-spacing: 3px; }
+
+/* ============ 主体：三列 ============ */
+main { flex: 1; }
+
+.browser {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 22px 30px;
+  align-items: stretch;
+}
+
+.col {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: clamp(420px, calc(100vh - 200px), 880px);
+  transition: box-shadow 0.25s;
+}
+.col::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  z-index: 2;
+}
+.col:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+}
+
+.col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 17px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  flex-shrink: 0;
+  min-height: 58px;
+}
+.col-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.6px;
+  min-width: 0;
+}
+.col-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.col-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 3px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  max-width: 58%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: ui-monospace, monospace;
+  transition: all 0.2s;
+}
+.col-meta.has-value {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--hover);
+  font-weight: 600;
+}
+
+.col-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 9px;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+.col-body.fade-in { animation: fadeIn 0.28s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 滚动条 */
+.col-body::-webkit-scrollbar { width: 8px; }
+.col-body::-webkit-scrollbar-track { background: transparent; }
+.col-body::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.col-body::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+  background-clip: content-box;
+}
+
+/* ============ 条目 ============ */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  min-height: 50px;
+  margin-bottom: 3px;
+  border: 1px solid transparent;
+}
+.item:hover {
+  background: var(--hover);
+  border-color: var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.item.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+}
+.item.active .item-name { color: var(--primary-text); font-weight: 600; }
+.item.active .item-name::before { color: var(--primary-text) !important; opacity: 1; }
+
+/* 选中态按钮：反色处理 */
+.item.active .mini.open {
+  background: var(--primary-text);
+  color: var(--primary);
+  border-color: var(--primary-text);
+}
+.item.active .mini.open:hover {
+  filter: brightness(0.92);
+}
+.item.active .mini.edit {
+  background: rgba(255,255,255,0.18);
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+}
+.item.active .mini.edit:hover {
+  background: var(--primary-text);
+  color: var(--primary);
+}
+
+/* 名称 */
+.item-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.item-name .txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-name::before {
+  content: '•';
+  display: inline-block;
+  width: 11px;
+  text-align: center;
+  font-size: 17px;
+  color: var(--text-muted);
+  opacity: 0.5;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.item.has-children .item-name::before {
+  content: '▸';
+  font-size: 10px;
+  color: var(--primary);
+  opacity: 1;
+  vertical-align: 1px;
+}
+
+.item-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ===== 迷你按钮：显眼版本 ===== */
+.mini {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+  font-family: inherit;
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+/* ↗ 打开按钮：实心主色 */
+.mini.open {
+  background: var(--primary);
+  color: var(--primary-text);
+  border: 1.5px solid var(--primary);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.14);
+}
+.mini.open:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.22);
+}
+.mini.open:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* 失效链接 */
+.mini.open.broken {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(239,68,68,0.35);
+}
+
+/* ✎ 编辑按钮：描边风格，同样醒目 */
+.mini.edit {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+.mini.edit:hover {
+  background: var(--primary);
+  color: var(--primary-text);
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.20);
+}
+.mini.edit:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* 编辑态内的 ✓ / ✕ */
+.mini.ok {
+  background: var(--primary);
+  color: var(--primary-text);
+  border: 1.5px solid var(--primary);
+}
+.mini.ok:hover { filter: brightness(1.12); transform: scale(1.08); }
+.mini.no {
+  background: var(--surface);
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+}
+.mini.no:hover {
+  background: var(--danger);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+/* 编辑态 */
+.edit-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+.url-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 11px;
+  border: 1.5px solid var(--primary);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-family: ui-monospace, monospace;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+.url-input:focus { box-shadow: 0 0 0 3px var(--hover); }
+
+/* 空状态 */
+.empty {
+  padding: 44px 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 2;
+}
+.empty::before {
+  content: '☰';
+  display: block;
+  font-size: 28px;
+  opacity: 0.25;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+/* ============ 底部 ============ */
+.footer {
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  line-height: 1.8;
+  flex-shrink: 0;
+}
+.footer b { color: var(--primary); font-weight: 700; }
+
+/* ============ 响应式 ============ */
+@media (max-width: 1040px) {
+  .browser {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 18px;
+  }
+  .col { height: clamp(340px, 48vh, 620px); }
+  .col:nth-child(3) { grid-column: 1 / -1; height: clamp(320px, 42vh, 560px); }
+}
+
+@media (max-width: 720px) {
+  .topbar { padding: 10px 12px; gap: 10px; }
+  .brand-text { font-size: 15px; }
+  .brand-icon { width: 30px; height: 30px; font-size: 15px; }
+  .ctrl-btn { padding: 7px 11px; font-size: 12.5px; }
+  .clock { order: 3; width: 100%; min-width: 0; flex-basis: 100%; }
+  .c2, .c5 { font-size: 22px; }
+
+  .browser {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+  .col,
+  .col:nth-child(3) {
+    height: auto;
+    max-height: none;
+  }
+  .col-body { max-height: 44vh; }
+  .item { padding: 10px 12px; gap: 9px; min-height: 52px; }
+  .item-name { font-size: 14.5px; }
+  .mini { width: 32px; height: 32px; font-size: 14.5px; }
+  .col-head { padding: 13px 14px; min-height: 54px; }
+  .col-title { font-size: 14.5px; }
+}
+</style>
+</head>
+<body data-theme="2" data-clock="3" data-edit="locked">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🏛️</span>
+    <span class="brand-text">全国政府网站导航</span>
+  </div>
+  <div class="clock" id="clock"><div class="c3">2026年10月16日 星期五<br><span class="time">07:17:48</span></div></div>
+  <div class="controls">
+    <button class="ctrl-btn" onclick="cycleTheme()">🎨 <span id="theme-label">暗色</span></button>
+    <button class="ctrl-btn" onclick="cycleClock()">🕐 <span id="clock-label">日历</span></button>
+    <button class="ctrl-btn is-locked" id="lock-btn" onclick="toggleLock()" title="已锁定：编辑按钮隐藏，点击解锁">
+      <span id="lock-icon">🔒</span> <span id="lock-label">锁定</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="browser">
+
+    <!-- 第 1 列：中央级 -->
+    <section class="col">
+      <div class="col-head">
+        <div class="col-title">
+          <span class="col-icon">⭐</span>
+          <span>中央级</span>
+        </div>
+        <span class="col-meta" id="central-meta">5</span>
+      </div>
+      <div class="col-body fade-in" id="col-central"><div class="item" data-level="1"><span class="item-name" title="中国政府网  ·  https://www.gov.cn/"><span class="txt">中国政府网</span></span><span class="item-acts"><a class="mini open" href="https://www.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item" data-level="1"><span class="item-name" title="全国人民代表大会  ·  http://www.npc.gov.cn/"><span class="txt">全国人民代表大会</span></span><span class="item-acts"><a class="mini open" href="http://www.npc.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item" data-level="1"><span class="item-name" title="中国人民政治协商会议  ·  http://www.cppcc.gov.cn/"><span class="txt">中国人民政治协商会议</span></span><span class="item-acts"><a class="mini open" href="http://www.cppcc.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item" data-level="1"><span class="item-name" title="最高人民法院  ·  https://www.court.gov.cn/"><span class="txt">最高人民法院</span></span><span class="item-acts"><a class="mini open" href="https://www.court.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item" data-level="1"><span class="item-name" title="最高人民检察院  ·  https://www.spp.gov.cn/"><span class="txt">最高人民检察院</span></span><span class="item-acts"><a class="mini open" href="https://www.spp.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div></div>
+    </section>
+
+    <!-- 第 2 列：省级行政区 -->
+    <section class="col">
+      <div class="col-head">
+        <div class="col-title">
+          <span class="col-icon">🗺️</span>
+          <span>省级行政区</span>
+        </div>
+        <span class="col-meta" id="province-meta">33</span>
+      </div>
+      <div class="col-body fade-in" id="col-province"><div class="item has-children" data-level="2"><span class="item-name" title="北京市  ·  https://www.beijing.gov.cn/"><span class="txt">北京市</span></span><span class="item-acts"><a class="mini open" href="https://www.beijing.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="天津市  ·  https://www.tj.gov.cn/"><span class="txt">天津市</span></span><span class="item-acts"><a class="mini open" href="https://www.tj.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="上海市  ·  https://www.shanghai.gov.cn/"><span class="txt">上海市</span></span><span class="item-acts"><a class="mini open" href="https://www.shanghai.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="重庆市  ·  https://www.cq.gov.cn/"><span class="txt">重庆市</span></span><span class="item-acts"><a class="mini open" href="https://www.cq.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="河北省  ·  http://www.hebei.gov.cn/"><span class="txt">河北省</span></span><span class="item-acts"><a class="mini open" href="http://www.hebei.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="山西省  ·  http://www.shanxi.gov.cn/"><span class="txt">山西省</span></span><span class="item-acts"><a class="mini open" href="http://www.shanxi.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="内蒙古自治区  ·  http://www.nmg.gov.cn/"><span class="txt">内蒙古自治区</span></span><span class="item-acts"><a class="mini open" href="http://www.nmg.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="辽宁省  ·  http://www.ln.gov.cn/"><span class="txt">辽宁省</span></span><span class="item-acts"><a class="mini open" href="http://www.ln.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="吉林省  ·  http://www.jl.gov.cn/"><span class="txt">吉林省</span></span><span class="item-acts"><a class="mini open" href="http://www.jl.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="黑龙江省  ·  http://www.hlj.gov.cn/"><span class="txt">黑龙江省</span></span><span class="item-acts"><a class="mini open" href="http://www.hlj.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="江苏省  ·  http://www.jiangsu.gov.cn/"><span class="txt">江苏省</span></span><span class="item-acts"><a class="mini open" href="http://www.jiangsu.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="浙江省  ·  http://www.zj.gov.cn/"><span class="txt">浙江省</span></span><span class="item-acts"><a class="mini open" href="http://www.zj.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="安徽省  ·  http://www.ah.gov.cn/"><span class="txt">安徽省</span></span><span class="item-acts"><a class="mini open" href="http://www.ah.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="福建省  ·  http://www.fujian.gov.cn/"><span class="txt">福建省</span></span><span class="item-acts"><a class="mini open" href="http://www.fujian.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="江西省  ·  http://www.jiangxi.gov.cn/"><span class="txt">江西省</span></span><span class="item-acts"><a class="mini open" href="http://www.jiangxi.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="山东省  ·  http://www.shandong.gov.cn/"><span class="txt">山东省</span></span><span class="item-acts"><a class="mini open" href="http://www.shandong.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="河南省  ·  https://www.henan.gov.cn/"><span class="txt">河南省</span></span><span class="item-acts"><a class="mini open" href="https://www.henan.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="湖北省  ·  http://www.hubei.gov.cn/"><span class="txt">湖北省</span></span><span class="item-acts"><a class="mini open" href="http://www.hubei.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="湖南省  ·  http://www.hunan.gov.cn/"><span class="txt">湖南省</span></span><span class="item-acts"><a class="mini open" href="http://www.hunan.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="广东省  ·  http://www.gd.gov.cn/"><span class="txt">广东省</span></span><span class="item-acts"><a class="mini open" href="http://www.gd.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="广西壮族自治区  ·  http://www.gxzf.gov.cn/"><span class="txt">广西壮族自治区</span></span><span class="item-acts"><a class="mini open" href="http://www.gxzf.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="海南省  ·  http://www.hainan.gov.cn/"><span class="txt">海南省</span></span><span class="item-acts"><a class="mini open" href="http://www.hainan.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="四川省  ·  http://www.sc.gov.cn/"><span class="txt">四川省</span></span><span class="item-acts"><a class="mini open" href="http://www.sc.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="贵州省  ·  http://www.guizhou.gov.cn/"><span class="txt">贵州省</span></span><span class="item-acts"><a class="mini open" href="http://www.guizhou.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="云南省  ·  https://www.yn.gov.cn/"><span class="txt">云南省</span></span><span class="item-acts"><a class="mini open" href="https://www.yn.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="西藏自治区  ·  http://www.xizang.gov.cn/"><span class="txt">西藏自治区</span></span><span class="item-acts"><a class="mini open" href="http://www.xizang.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="陕西省  ·  http://www.shaanxi.gov.cn/"><span class="txt">陕西省</span></span><span class="item-acts"><a class="mini open" href="http://www.shaanxi.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="甘肃省  ·  http://www.gansu.gov.cn/"><span class="txt">甘肃省</span></span><span class="item-acts"><a class="mini open" href="http://www.gansu.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="青海省  ·  http://www.qinghai.gov.cn/"><span class="txt">青海省</span></span><span class="item-acts"><a class="mini open" href="http://www.qinghai.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="宁夏回族自治区  ·  http://www.nx.gov.cn/"><span class="txt">宁夏回族自治区</span></span><span class="item-acts"><a class="mini open" href="http://www.nx.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item has-children" data-level="2"><span class="item-name" title="新疆维吾尔自治区  ·  http://www.xinjiang.gov.cn/"><span class="txt">新疆维吾尔自治区</span></span><span class="item-acts"><a class="mini open" href="http://www.xinjiang.gov.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item" data-level="2"><span class="item-name" title="香港特别行政区  ·  https://www.gov.hk/"><span class="txt">香港特别行政区</span></span><span class="item-acts"><a class="mini open" href="https://www.gov.hk/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div><div class="item" data-level="2"><span class="item-name" title="澳门特别行政区  ·  https://www.gov.mo/"><span class="txt">澳门特别行政区</span></span><span class="item-acts"><a class="mini open broken" href="https://www.gov.mo/" target="_blank" rel="noopener noreferrer" title="在新窗口打开" data-checked="1">↗</a><button class="mini edit" type="button" title="编辑网址">✎</button></span></div></div>
+    </section>
+
+    <!-- 第 3 列：地市级 -->
+    <section class="col">
+      <div class="col-head">
+        <div class="col-title">
+          <span class="col-icon">🏙️</span>
+          <span>地市级</span>
+        </div>
+        <span class="col-meta" id="city-meta">待选择</span>
+      </div>
+      <div class="col-body fade-in" id="col-city"><div class="empty">← 请先选择省级行政区</div></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  点击省级条目展开地市级 · 点击 <b>↗</b> 直达网站 · 解锁后可点击 <b>✎</b> 编辑网址 · 失效链接自动标红
+</footer>
+
+<script>
+/* ============================================================
+   数据区
+   格式：[名称, 网址] 或 [名称, 网址, [子级数组]]
+   ============================================================ */
+const DATA = {
+  central: [
+    ["中国政府网", "https://www.gov.cn/"],
+    ["全国人民代表大会", "http://www.npc.gov.cn/"],
+    ["中国人民政治协商会议", "http://www.cppcc.gov.cn/"],
+    ["最高人民法院", "https://www.court.gov.cn/"],
+    ["最高人民检察院", "https://www.spp.gov.cn/"]
+  ],
+  provinces: [
+    ["北京市", "https://www.beijing.gov.cn/", [
+      ["东城区", "http://www.bjdch.gov.cn/"],
+      ["西城区", "http://www.bjxch.gov.cn/"],
+      ["朝阳区", "http://www.bjchy.gov.cn/"],
+      ["海淀区", "http://www.bjhd.gov.cn/"],
+      ["丰台区", "http://www.bjft.gov.cn/"],
+      ["石景山区", "http://www.bjsjs.gov.cn/"],
+      ["门头沟区", "http://www.bjmtg.gov.cn/"],
+      ["房山区", "http://www.bjfsh.gov.cn/"],
+      ["通州区", "http://www.bjtzh.gov.cn/"],
+      ["顺义区", "http://www.bjshy.gov.cn/"],
+      ["昌平区", "http://www.bjchp.gov.cn/"],
+      ["大兴区", "http://www.bjdx.gov.cn/"],
+      ["怀柔区", "http://www.bjhr.gov.cn/"],
+      ["平谷区", "http://www.bjpg.gov.cn/"],
+      ["密云区", "http://www.bjmy.gov.cn/"],
+      ["延庆区", "http://www.bjyq.gov.cn/"]
+    ]],
+    ["天津市", "https://www.tj.gov.cn/", [
+      ["和平区", "http://www.tjhp.gov.cn/"],
+      ["河东区", "http://www.tjhd.gov.cn/"],
+      ["河西区", "http://www.tjhx.gov.cn/"],
+      ["南开区", "http://www.tjnk.gov.cn/"],
+      ["河北区", "http://www.tjhbq.gov.cn/"],
+      ["红桥区", "http://www.tjhq.gov.cn/"],
+      ["东丽区", "http://www.dlnet.gov.cn/"],
+      ["西青区", "http://www.tjxq.gov.cn/"],
+      ["津南区", "http://www.tjjn.gov.cn/"],
+      ["北辰区", "http://www.tjbc.gov.cn/"],
+      ["武清区", "http://www.tjwq.gov.cn/"],
+      ["宝坻区", "http://www.tjbd.gov.cn/"],
+      ["滨海新区", "http://www.bh.gov.cn/"],
+      ["宁河区", "http://www.tjnh.gov.cn/"],
+      ["静海区", "http://www.tjjh.gov.cn/"],
+      ["蓟州区", "http://www.tjjz.gov.cn/"]
+    ]],
+    ["上海市", "https://www.shanghai.gov.cn/", [
+      ["浦东新区", "http://www.pudong.gov.cn/"],
+      ["黄浦区", "http://www.shhuangpu.gov.cn/"],
+      ["徐汇区", "http://www.xh.sh.cn/"],
+      ["长宁区", "http://www.shcn.gov.cn/"],
+      ["静安区", "http://www.jingan.gov.cn/"],
+      ["普陀区", "http://www.shpt.gov.cn/"],
+      ["虹口区", "http://www.shhk.gov.cn/"],
+      ["杨浦区", "http://www.shyp.gov.cn/"],
+      ["闵行区", "http://www.shmh.gov.cn/"],
+      ["宝山区", "http://www.bsq.sh.gov.cn/"],
+      ["嘉定区", "http://www.jiading.gov.cn/"],
+      ["金山区", "http://jsq.sh.gov.cn/"],
+      ["松江区", "http://www.songjiang.gov.cn/"],
+      ["青浦区", "http://www.shqp.gov.cn/"],
+      ["奉贤区", "http://www.fengxian.gov.cn/"],
+      ["崇明区", "http://www.shcm.gov.cn/"]
+    ]],
+    ["重庆市", "https://www.cq.gov.cn/", [
+      ["渝中区", "http://www.cqyz.gov.cn/"],
+      ["江北区", "http://www.cqjb.gov.cn/"],
+      ["沙坪坝区", "http://www.cqspb.gov.cn/"],
+      ["九龙坡区", "http://www.cqjlp.gov.cn/"],
+      ["南岸区", "http://www.cqna.gov.cn/"],
+      ["北碚区", "http://www.cqbb.gov.cn/"],
+      ["渝北区", "http://www.cqyb.gov.cn/"],
+      ["巴南区", "http://www.cqbn.gov.cn/"],
+      ["涪陵区", "http://www.fl.gov.cn/"],
+      ["綦江区", "http://www.cqqj.gov.cn/"],
+      ["铜梁区", "http://www.cqstl.gov.cn/"],
+      ["合川区", "http://www.hc.gov.cn/"],
+      ["南川区", "http://www.cqnc.gov.cn/"],
+      ["秀山土家族苗族自治县", "http://www.cqxs.gov.cn/"]
+    ]],
+
+    ["河北省", "http://www.hebei.gov.cn/", [
+      ["石家庄市", "http://www.sjz.gov.cn/", [
+        ["长安区", "http://www.sjzca.gov.cn/"],
+        ["桥西区", "http://www.sjzqx.gov.cn/"],
+        ["新华区", "http://www.sjzxh.gov.cn/"],
+        ["裕华区", "http://www.sjzyh.gov.cn/"],
+        ["藁城区", "http://www.gc.gov.cn/"],
+        ["鹿泉区", "http://www.luquan.gov.cn/"],
+        ["栾城区", "http://www.luancheng.gov.cn/"],
+        ["正定县", "http://www.zhengding.gov.cn/"],
+        ["辛集市", "http://www.xinji.gov.cn/"],
+        ["晋州市", "http://www.jinzhou.gov.cn/"],
+        ["新乐市", "http://www.hebxinle.gov.cn/"]
+      ]],
+      ["唐山市", "http://www.tangshan.gov.cn/"],
+      ["秦皇岛市", "http://www.qhd.gov.cn/"],
+      ["邯郸市", "http://www.hd.gov.cn/"],
+      ["邢台市", "http://www.xingtai.gov.cn/"],
+      ["保定市", "http://www.baoding.gov.cn/"],
+      ["张家口市", "http://www.zjk.gov.cn/"],
+      ["承德市", "http://www.chengde.gov.cn/"],
+      ["沧州市", "http://www.cangzhou.gov.cn/"],
+      ["廊坊市", "http://www.lf.gov.cn/"],
+      ["衡水市", "http://www.hengshui.gov.cn/"]
+    ]],
+    ["山西省", "http://www.shanxi.gov.cn/", [
+      ["太原市", "http://www.taiyuan.gov.cn/", [
+        ["小店区", "http://www.xdq.gov.cn/"],
+        ["迎泽区", "http://www.yingze.gov.cn/"],
+        ["杏花岭区", "http://www.xhl.gov.cn/"],
+        ["尖草坪区", "http://www.jcp.gov.cn/"],
+        ["万柏林区", "http://www.wbl.gov.cn/"],
+        ["晋源区", "http://www.jinyuan.gov.cn/"],
+        ["清徐县", "http://www.qx.gov.cn/"],
+        ["阳曲县", "http://www.yangqu.gov.cn/"],
+        ["古交市", "http://www.gujiao.gov.cn/"]
+      ]],
+      ["大同市", "http://www.dt.gov.cn/"],
+      ["阳泉市", "http://www.yq.gov.cn/"],
+      ["长治市", "http://www.changzhi.gov.cn/"],
+      ["晋城市", "http://www.jcgov.gov.cn/"],
+      ["朔州市", "http://www.shuozhou.gov.cn/"],
+      ["晋中市", "http://www.sxjz.gov.cn/"],
+      ["运城市", "http://www.yuncheng.gov.cn/"],
+      ["忻州市", "http://www.sxxz.gov.cn/"],
+      ["临汾市", "http://www.linfen.gov.cn/"],
+      ["吕梁市", "http://www.lvliang.gov.cn/"]
+    ]],
+    ["内蒙古自治区", "http://www.nmg.gov.cn/", [
+      ["呼和浩特市", "http://www.huhhot.gov.cn/"],
+      ["包头市", "http://www.baotou.gov.cn/"],
+      ["乌海市", "http://www.wuhai.gov.cn/"],
+      ["赤峰市", "http://www.chifeng.gov.cn/"],
+      ["通辽市", "http://www.tongliao.gov.cn/"],
+      ["鄂尔多斯市", "http://www.ordos.gov.cn/"],
+      ["呼伦贝尔市", "http://www.hlbe.gov.cn/"],
+      ["巴彦淖尔市", "http://www.bynr.gov.cn/"],
+      ["乌兰察布市", "http://www.wulanchabu.gov.cn/"],
+      ["兴安盟", "http://www.xam.gov.cn/"],
+      ["锡林郭勒盟", "http://www.xlgl.gov.cn/"],
+      ["阿拉善盟", "http://www.als.gov.cn/"]
+    ]],
+
+    ["辽宁省", "http://www.ln.gov.cn/", [
+      ["沈阳市", "http://www.shenyang.gov.cn/", [
+        ["和平区", "http://www.syhp.gov.cn/"],
+        ["沈河区", "http://www.shenhe.gov.cn/"],
+        ["大东区", "http://www.sydd.gov.cn/"],
+        ["皇姑区", "http://www.syhg.gov.cn/"],
+        ["铁西区", "http://www.tiexi.gov.cn/"],
+        ["苏家屯区", "http://www.sjt.gov.cn/"],
+        ["浑南区", "http://www.hunnan.gov.cn/"],
+        ["沈北新区", "http://www.sbxq.gov.cn/"],
+        ["于洪区", "http://www.syyh.gov.cn/"]
+      ]],
+      ["大连市", "http://www.dl.gov.cn/", [
+        ["中山区", "http://www.dlzs.gov.cn/"],
+        ["西岗区", "http://www.xigang.gov.cn/"],
+        ["沙河口区", "http://www.shahekou.gov.cn/"],
+        ["甘井子区", "http://www.gjz.gov.cn/"],
+        ["旅顺口区", "http://www.lsk.gov.cn/"],
+        ["金州区", "http://www.jinzhou.gov.cn/"],
+        ["普兰店区", "http://www.pld.gov.cn/"],
+        ["瓦房店市", "http://www.wfd.gov.cn/"],
+        ["庄河市", "http://www.zhuanghe.gov.cn/"]
+      ]],
+      ["鞍山市", "http://www.anshan.gov.cn/"],
+      ["抚顺市", "http://www.fushun.gov.cn/"],
+      ["本溪市", "http://www.benxi.gov.cn/"],
+      ["丹东市", "http://www.dandong.gov.cn/"],
+      ["锦州市", "http://www.jz.gov.cn/"],
+      ["营口市", "http://www.yingkou.gov.cn/"],
+      ["阜新市", "http://www.fuxin.gov.cn/"],
+      ["辽阳市", "http://www.liaoyang.gov.cn/"],
+      ["盘锦市", "http://www.panjin.gov.cn/"],
+      ["铁岭市", "http://www.tieling.gov.cn/"],
+      ["朝阳市", "http://www.zgcy.gov.cn/"],
+      ["葫芦岛市", "http://www.hld.gov.cn/"]
+    ]],
+    ["吉林省", "http://www.jl.gov.cn/", [
+      ["长春市", "http://www.changchun.gov.cn/", [
+        ["南关区", "http://www.ccng.gov.cn/"],
+        ["宽城区", "http://www.cckc.gov.cn/"],
+        ["朝阳区", "http://www.ccchaoyang.gov.cn/"],
+        ["二道区", "http://www.ccerdao.gov.cn/"],
+        ["绿园区", "http://www.ccly.gov.cn/"],
+        ["双阳区", "http://www.ccsy.gov.cn/"],
+        ["九台区", "http://www.jiutai.gov.cn/"],
+        ["榆树市", "http://www.yushu.gov.cn/"],
+        ["德惠市", "http://www.dehui.gov.cn/"],
+        ["农安县", "http://www.nongan.gov.cn/"]
+      ]],
+      ["吉林市", "http://www.jlcity.gov.cn/"],
+      ["四平市", "http://www.siping.gov.cn/"],
+      ["辽源市", "http://www.liaoyuan.gov.cn/"],
+      ["通化市", "http://www.tonghua.gov.cn/"],
+      ["白山市", "http://www.cbs.gov.cn/"],
+      ["松原市", "http://www.jlsy.gov.cn/"],
+      ["白城市", "http://www.bc.jl.gov.cn/"],
+      ["延边州", "http://www.yanbian.gov.cn/"]
+    ]],
+    ["黑龙江省", "http://www.hlj.gov.cn/", [
+      ["哈尔滨市", "http://www.harbin.gov.cn/", [
+        ["道里区", "http://www.hrbdl.gov.cn/"],
+        ["南岗区", "http://www.hrbng.gov.cn/"],
+        ["道外区", "http://www.hrbdw.gov.cn/"],
+        ["平房区", "http://www.hrbpf.gov.cn/"],
+        ["松北区", "http://www.songbei.gov.cn/"],
+        ["香坊区", "http://www.hrbxf.gov.cn/"],
+        ["呼兰区", "http://www.hulan.gov.cn/"],
+        ["阿城区", "http://www.acheng.gov.cn/"],
+        ["双城区", "http://www.shuangcheng.gov.cn/"],
+        ["尚志市", "http://www.shangzhi.gov.cn/"],
+        ["五常市", "http://www.wuchang.gov.cn/"]
+      ]],
+      ["齐齐哈尔市", "http://www.qqhr.gov.cn/"],
+      ["鸡西市", "http://www.jixi.gov.cn/"],
+      ["鹤岗市", "http://www.hegang.gov.cn/"],
+      ["双鸭山市", "http://www.shuangyashan.gov.cn/"],
+      ["大庆市", "http://www.daqing.gov.cn/"],
+      ["伊春市", "http://www.yc.gov.cn/"],
+      ["佳木斯市", "http://www.jms.gov.cn/"],
+      ["七台河市", "http://www.qth.gov.cn/"],
+      ["牡丹江市", "http://www.mdj.gov.cn/"],
+      ["黑河市", "http://www.heihe.gov.cn/"],
+      ["绥化市", "http://www.suihua.gov.cn/"],
+      ["大兴安岭地区", "http://www.dxal.gov.cn/"]
+    ]],
+
+    ["江苏省", "http://www.jiangsu.gov.cn/", [
+      ["南京市", "http://www.nanjing.gov.cn/", [
+        ["玄武区", "http://www.xwzf.gov.cn/"],
+        ["秦淮区", "http://www.njqh.gov.cn/"],
+        ["建邺区", "http://www.njjy.gov.cn/"],
+        ["鼓楼区", "http://www.njgl.gov.cn/"],
+        ["浦口区", "http://www.pukou.gov.cn/"],
+        ["栖霞区", "http://www.njqxq.gov.cn/"],
+        ["雨花台区", "http://www.njyh.gov.cn/"],
+        ["江宁区", "http://www.jiangning.gov.cn/"],
+        ["六合区", "http://www.njlh.gov.cn/"],
+        ["溧水区", "http://www.njls.gov.cn/"],
+        ["高淳区", "http://www.njgc.gov.cn/"]
+      ]],
+      ["无锡市", "http://www.wuxi.gov.cn/"],
+      ["徐州市", "http://www.xz.gov.cn/"],
+      ["常州市", "http://www.changzhou.gov.cn/"],
+      ["苏州市", "http://www.suzhou.gov.cn/"],
+      ["南通市", "http://www.nantong.gov.cn/"],
+      ["连云港市", "http://www.lyg.gov.cn/"],
+      ["淮安市", "http://www.huaian.gov.cn/"],
+      ["盐城市", "http://www.yancheng.gov.cn/"],
+      ["扬州市", "http://www.yangzhou.gov.cn/"],
+      ["镇江市", "http://www.zhenjiang.gov.cn/"],
+      ["泰州市", "http://www.taizhou.gov.cn/"],
+      ["宿迁市", "http://www.suqian.gov.cn/"]
+    ]],
+    ["浙江省", "http://www.zj.gov.cn/", [
+      ["杭州市", "http://www.hangzhou.gov.cn/", [
+        ["上城区", "http://www.hzsc.gov.cn/"],
+        ["拱墅区", "http://www.gongshu.gov.cn/"],
+        ["西湖区", "http://www.hzxh.gov.cn/"],
+        ["滨江区", "http://www.hhtz.gov.cn/"],
+        ["萧山区", "http://www.xiaoshan.gov.cn/"],
+        ["余杭区", "http://www.yuhang.gov.cn/"],
+        ["临平区", "http://www.linping.gov.cn/"],
+        ["钱塘区", "http://www.qiantang.gov.cn/"],
+        ["富阳区", "http://www.fuyang.gov.cn/"],
+        ["临安区", "http://www.linan.gov.cn/"],
+        ["桐庐县", "http://www.tonglu.gov.cn/"],
+        ["淳安县", "http://www.qdh.gov.cn/"],
+        ["建德市", "http://www.jiande.gov.cn/"]
+      ]],
+      ["宁波市", "http://www.ningbo.gov.cn/", [
+        ["海曙区", "http://www.haishu.gov.cn/"],
+        ["江北区", "http://www.nbjiangbei.gov.cn/"],
+        ["镇海区", "http://www.zh.gov.cn/"],
+        ["北仑区", "http://www.bl.gov.cn/"],
+        ["鄞州区", "http://www.nbyz.gov.cn/"],
+        ["奉化区", "http://www.fh.gov.cn/"],
+        ["余姚市", "http://www.yy.gov.cn/"],
+        ["慈溪市", "http://www.cixi.gov.cn/"],
+        ["象山县", "http://www.xiangshan.gov.cn/"],
+        ["宁海县", "http://www.ninghai.gov.cn/"]
+      ]],
+      ["温州市", "http://www.wenzhou.gov.cn/", [
+        ["鹿城区", "http://www.lucheng.gov.cn/"],
+        ["龙湾区", "http://www.longwan.gov.cn/"],
+        ["瓯海区", "http://www.ouhai.gov.cn/"],
+        ["洞头区", "http://www.dongtou.gov.cn/"],
+        ["瑞安市", "http://www.ruian.gov.cn/"],
+        ["乐清市", "http://www.yueqing.gov.cn/"],
+        ["永嘉县", "http://www.yj.gov.cn/"],
+        ["平阳县", "http://www.zjpy.gov.cn/"]
+      ]],
+      ["嘉兴市", "http://www.jiaxing.gov.cn/"],
+      ["湖州市", "http://www.huzhou.gov.cn/"],
+      ["绍兴市", "http://www.sx.gov.cn/"],
+      ["金华市", "http://www.jinhua.gov.cn/"],
+      ["衢州市", "http://www.qz.gov.cn/"],
+      ["舟山市", "http://www.zhoushan.gov.cn/"],
+      ["台州市", "http://www.zjtz.gov.cn/"],
+      ["丽水市", "http://www.lishui.gov.cn/"]
+    ]],
+    ["安徽省", "http://www.ah.gov.cn/", [
+      ["合肥市", "http://www.hefei.gov.cn/", [
+        ["瑶海区", "http://www.yaohai.gov.cn/"],
+        ["庐阳区", "http://www.hfly.gov.cn/"],
+        ["蜀山区", "http://www.hfss.gov.cn/"],
+        ["包河区", "http://www.baohe.gov.cn/"],
+        ["长丰县", "http://www.changfeng.gov.cn/"],
+        ["肥东县", "http://www.feidong.gov.cn/"],
+        ["肥西县", "http://www.feixi.gov.cn/"],
+        ["庐江县", "http://www.lujiang.gov.cn/"],
+        ["巢湖市", "http://www.chaohu.gov.cn/"]
+      ]],
+      ["芜湖市", "http://www.wuhu.gov.cn/"],
+      ["蚌埠市", "http://www.bengbu.gov.cn/"],
+      ["淮南市", "http://www.huainan.gov.cn/"],
+      ["马鞍山市", "http://www.mas.gov.cn/"],
+      ["淮北市", "http://www.huaibei.gov.cn/"],
+      ["铜陵市", "http://www.tl.gov.cn/"],
+      ["安庆市", "http://www.anqing.gov.cn/"],
+      ["黄山市", "http://www.huangshan.gov.cn/"],
+      ["滁州市", "http://www.chuzhou.gov.cn/"],
+      ["阜阳市", "http://www.fy.gov.cn/"],
+      ["宿州市", "http://www.ahsz.gov.cn/"],
+      ["六安市", "http://www.luan.gov.cn/"],
+      ["亳州市", "http://www.bozhou.gov.cn/"],
+      ["池州市", "http://www.chizhou.gov.cn/"],
+      ["宣城市", "http://www.xuancheng.gov.cn/"]
+    ]],
+    ["福建省", "http://www.fujian.gov.cn/", [
+      ["福州市", "http://www.fuzhou.gov.cn/", [
+        ["鼓楼区", "http://www.gl.gov.cn/"],
+        ["台江区", "http://www.taijiang.gov.cn/"],
+        ["仓山区", "http://www.cs.gov.cn/"],
+        ["马尾区", "http://www.mawei.gov.cn/"],
+        ["晋安区", "http://www.jinan.gov.cn/"],
+        ["长乐区", "http://www.cl.gov.cn/"],
+        ["闽侯县", "http://www.minhou.gov.cn/"],
+        ["连江县", "http://www.lianjiang.gov.cn/"],
+        ["罗源县", "http://www.luoyuan.gov.cn/"],
+        ["闽清县", "http://www.minqing.gov.cn/"],
+        ["永泰县", "http://www.yongtai.gov.cn/"],
+        ["平潭县", "http://www.pingtan.gov.cn/"],
+        ["福清市", "http://www.fuqing.gov.cn/"]
+      ]],
+      ["厦门市", "http://www.xm.gov.cn/", [
+        ["思明区", "http://www.siming.gov.cn/"],
+        ["海沧区", "http://www.haicang.gov.cn/"],
+        ["湖里区", "http://www.huli.gov.cn/"],
+        ["集美区", "http://www.jimei.gov.cn/"],
+        ["同安区", "http://www.tong'an.gov.cn/"],
+        ["翔安区", "http://www.xiangan.gov.cn/"]
+      ]],
+      ["莆田市", "http://www.putian.gov.cn/"],
+      ["三明市", "http://www.sm.gov.cn/"],
+      ["泉州市", "http://www.quanzhou.gov.cn/"],
+      ["漳州市", "http://www.zhangzhou.gov.cn/"],
+      ["南平市", "http://www.np.gov.cn/"],
+      ["龙岩市", "http://www.longyan.gov.cn/"],
+      ["宁德市", "http://www.ningde.gov.cn/"]
+    ]],
+    ["江西省", "http://www.jiangxi.gov.cn/", [
+      ["南昌市", "http://www.nc.gov.cn/", [
+        ["东湖区", "http://www.dhq.gov.cn/"],
+        ["西湖区", "http://www.xhq.gov.cn/"],
+        ["青云谱区", "http://www.qyp.gov.cn/"],
+        ["青山湖区", "http://www.qsh.gov.cn/"],
+        ["新建区", "http://www.xinjian.gov.cn/"],
+        ["南昌县", "http://www.ncx.gov.cn/"],
+        ["安义县", "http://www.anyi.gov.cn/"],
+        ["进贤县", "http://www.jinxian.gov.cn/"]
+      ]],
+      ["景德镇市", "http://www.jdz.gov.cn/"],
+      ["萍乡市", "http://www.pingxiang.gov.cn/"],
+      ["九江市", "http://www.jiujiang.gov.cn/"],
+      ["新余市", "http://www.xinyu.gov.cn/"],
+      ["鹰潭市", "http://www.yingtan.gov.cn/"],
+      ["赣州市", "http://www.ganzhou.gov.cn/"],
+      ["吉安市", "http://www.jian.gov.cn/"],
+      ["宜春市", "http://www.yichun.gov.cn/"],
+      ["抚州市", "http://www.jxfz.gov.cn/"],
+      ["上饶市", "http://www.zgsr.gov.cn/"]
+    ]],
+    ["山东省", "http://www.shandong.gov.cn/", [
+      ["济南市", "http://www.jinan.gov.cn/", [
+        ["历下区", "http://www.lixia.gov.cn/"],
+        ["市中区", "http://www.shizhong.gov.cn/"],
+        ["槐荫区", "http://www.huaiyin.gov.cn/"],
+        ["天桥区", "http://www.tianqiao.gov.cn/"],
+        ["历城区", "http://www.licheng.gov.cn/"],
+        ["长清区", "http://www.changqing.gov.cn/"],
+        ["章丘区", "http://www.zhangqiu.gov.cn/"],
+        ["济阳区", "http://www.jiyang.gov.cn/"],
+        ["莱芜区", "http://www.laiwu.gov.cn/"],
+        ["钢城区", "http://www.gangcheng.gov.cn/"],
+        ["平阴县", "http://www.pingyin.gov.cn/"],
+        ["商河县", "http://www.shanghe.gov.cn/"]
+      ]],
+      ["青岛市", "http://www.qingdao.gov.cn/", [
+        ["市南区", "http://www.qdsn.gov.cn/"],
+        ["市北区", "http://www.qdsb.gov.cn/"],
+        ["李沧区", "http://www.qdlc.gov.cn/"],
+        ["崂山区", "http://www.laoshan.gov.cn/"],
+        ["城阳区", "http://www.chengyang.gov.cn/"],
+        ["黄岛区", "http://www.huangdao.gov.cn/"],
+        ["即墨区", "http://www.jimo.gov.cn/"],
+        ["胶州市", "http://www.jiaozhou.gov.cn/"],
+        ["平度市", "http://www.pingdu.gov.cn/"],
+        ["莱西市", "http://www.laixi.gov.cn/"]
+      ]],
+      ["淄博市", "http://www.zibo.gov.cn/"],
+      ["枣庄市", "http://www.zaozhuang.gov.cn/"],
+      ["东营市", "http://www.dongying.gov.cn/"],
+      ["烟台市", "http://www.yantai.gov.cn/"],
+      ["潍坊市", "http://www.weifang.gov.cn/"],
+      ["济宁市", "http://www.jining.gov.cn/"],
+      ["泰安市", "http://www.taian.gov.cn/"],
+      ["威海市", "http://www.weihai.gov.cn/"],
+      ["日照市", "http://www.rizhao.gov.cn/"],
+      ["临沂市", "http://www.linyi.gov.cn/"],
+      ["德州市", "http://www.dezhou.gov.cn/"],
+      ["聊城市", "http://www.liaocheng.gov.cn/"],
+      ["滨州市", "http://www.binzhou.gov.cn/"],
+      ["菏泽市", "http://www.heze.gov.cn/"]
+    ]],
+
+    ["河南省", "https://www.henan.gov.cn/", [
+      ["郑州市", "http://www.zhengzhou.gov.cn/", [
+        ["中原区", "http://www.zhongyuan.gov.cn/"],
+        ["二七区", "http://www.erqi.gov.cn/"],
+        ["管城回族区", "http://www.guancheng.gov.cn/"],
+        ["金水区", "http://www.jinshui.gov.cn/"],
+        ["上街区", "http://www.shangjie.gov.cn/"],
+        ["惠济区", "http://www.huiji.gov.cn/"],
+        ["中牟县", "http://www.zhongmu.gov.cn/"],
+        ["巩义市", "http://www.gongyi.gov.cn/"],
+        ["荥阳市", "http://www.xingyang.gov.cn/"],
+        ["新密市", "http://www.xinmi.gov.cn/"],
+        ["新郑市", "http://www.xinzheng.gov.cn/"],
+        ["登封市", "http://www.dengfeng.gov.cn/"]
+      ]],
+      ["开封市", "http://www.kaifeng.gov.cn/"],
+      ["洛阳市", "http://www.ly.gov.cn/"],
+      ["平顶山市", "http://www.pds.gov.cn/"],
+      ["安阳市", "http://www.anyang.gov.cn/"],
+      ["鹤壁市", "http://www.hebi.gov.cn/"],
+      ["新乡市", "http://www.xinxiang.gov.cn/"],
+      ["焦作市", "http://www.jiaozuo.gov.cn/"],
+      ["濮阳市", "http://www.puyang.gov.cn/"],
+      ["许昌市", "http://www.xuchang.gov.cn/"],
+      ["漯河市", "http://www.luohe.gov.cn/"],
+      ["三门峡市", "http://www.smx.gov.cn/"],
+      ["南阳市", "http://www.nanyang.gov.cn/"],
+      ["商丘市", "http://www.shangqiu.gov.cn/"],
+      ["信阳市", "http://www.xinyang.gov.cn/"],
+      ["周口市", "http://www.zhoukou.gov.cn/"],
+      ["驻马店市", "http://www.zhumadian.gov.cn/"],
+      ["济源市", "http://www.jiyuan.gov.cn/"]
+    ]],
+    ["湖北省", "http://www.hubei.gov.cn/", [
+      ["武汉市", "http://www.wuhan.gov.cn/", [
+        ["江岸区", "http://www.jiangan.gov.cn/"],
+        ["江汉区", "http://www.jianghan.gov.cn/"],
+        ["硚口区", "http://www.qiaokou.gov.cn/"],
+        ["汉阳区", "http://www.hanyang.gov.cn/"],
+        ["武昌区", "http://www.wuchang.gov.cn/"],
+        ["青山区", "http://www.qingshan.gov.cn/"],
+        ["洪山区", "http://www.hongshan.gov.cn/"],
+        ["东西湖区", "http://www.dxh.gov.cn/"],
+        ["汉南区", "http://www.hannan.gov.cn/"],
+        ["蔡甸区", "http://www.caidian.gov.cn/"],
+        ["江夏区", "http://www.jiangxia.gov.cn/"],
+        ["黄陂区", "http://www.huangpi.gov.cn/"],
+        ["新洲区", "http://www.whxinzhou.gov.cn/"]
+      ]],
+      ["黄石市", "http://www.huangshi.gov.cn/"],
+      ["十堰市", "http://www.shiyan.gov.cn/"],
+      ["宜昌市", "http://www.yichang.gov.cn/"],
+      ["襄阳市", "http://www.xiangyang.gov.cn/"],
+      ["鄂州市", "http://www.ezhou.gov.cn/"],
+      ["荆门市", "http://www.jingmen.gov.cn/"],
+      ["孝感市", "http://www.xiaogan.gov.cn/"],
+      ["荆州市", "http://www.jingzhou.gov.cn/"],
+      ["黄冈市", "http://www.hg.gov.cn/"],
+      ["咸宁市", "http://www.xianning.gov.cn/"],
+      ["随州市", "http://www.suizhou.gov.cn/"],
+      ["恩施州", "http://www.enshi.gov.cn/"]
+    ]],
+    ["湖南省", "http://www.hunan.gov.cn/", [
+      ["长沙市", "http://www.changsha.gov.cn/", [
+        ["芙蓉区", "http://www.furong.gov.cn/"],
+        ["天心区", "http://www.tianxin.gov.cn/"],
+        ["岳麓区", "http://www.yuelu.gov.cn/"],
+        ["开福区", "http://www.kaifu.gov.cn/"],
+        ["雨花区", "http://www.yuhua.gov.cn/"],
+        ["望城区", "http://www.wangcheng.gov.cn/"],
+        ["长沙县", "http://www.csx.gov.cn/"],
+        ["浏阳市", "http://www.liuyang.gov.cn/"],
+        ["宁乡市", "http://www.nxgov.gov.cn/"]
+      ]],
+      ["株洲市", "http://www.zhuzhou.gov.cn/"],
+      ["湘潭市", "http://www.xiangtan.gov.cn/"],
+      ["衡阳市", "http://www.hengyang.gov.cn/"],
+      ["邵阳市", "http://www.shaoyang.gov.cn/"],
+      ["岳阳市", "http://www.yueyang.gov.cn/"],
+      ["常德市", "http://www.changde.gov.cn/"],
+      ["张家界市", "http://www.zjj.gov.cn/"],
+      ["益阳市", "http://www.yiyang.gov.cn/"],
+      ["郴州市", "http://www.czs.gov.cn/"],
+      ["永州市", "http://www.yzcity.gov.cn/"],
+      ["怀化市", "http://www.huaihua.gov.cn/"],
+      ["娄底市", "http://www.hnloudi.gov.cn/"],
+      ["湘西州", "http://www.xxz.gov.cn/"]
+    ]],
+
+    ["广东省", "http://www.gd.gov.cn/", [
+      ["广州市", "http://www.gz.gov.cn/", [
+        ["越秀区", "http://www.yuexiu.gov.cn/"],
+        ["海珠区", "http://www.haizhu.gov.cn/"],
+        ["荔湾区", "http://www.lw.gov.cn/"],
+        ["天河区", "http://www.thnet.gov.cn/"],
+        ["白云区", "http://www.by.gov.cn/"],
+        ["黄埔区", "http://www.hp.gov.cn/"],
+        ["花都区", "http://www.huadu.gov.cn/"],
+        ["番禺区", "http://www.panyu.gov.cn/"],
+        ["南沙区", "http://www.gzns.gov.cn/"],
+        ["从化区", "http://www.conghua.gov.cn/"],
+        ["增城区", "http://www.zc.gov.cn/"]
+      ]],
+      ["深圳市", "http://www.sz.gov.cn/", [
+        ["福田区", "http://www.szft.gov.cn/"],
+        ["罗湖区", "http://www.szlh.gov.cn/"],
+        ["南山区", "http://www.szns.gov.cn/"],
+        ["宝安区", "http://www.baoan.gov.cn/"],
+        ["龙岗区", "http://www.lg.gov.cn/"],
+        ["盐田区", "http://www.yantian.gov.cn/"],
+        ["龙华区", "http://www.szlhq.gov.cn/"],
+        ["坪山区", "http://www.szpsq.gov.cn/"],
+        ["光明区", "http://www.szgm.gov.cn/"],
+        ["大鹏新区", "http://www.dpxq.gov.cn/"]
+      ]],
+      ["珠海市", "http://www.zhuhai.gov.cn/"],
+      ["汕头市", "http://www.shantou.gov.cn/"],
+      ["佛山市", "http://www.foshan.gov.cn/"],
+      ["韶关市", "http://www.sg.gov.cn/"],
+      ["河源市", "http://www.heyuan.gov.cn/"],
+      ["梅州市", "http://www.meizhou.gov.cn/"],
+      ["惠州市", "http://www.huizhou.gov.cn/"],
+      ["汕尾市", "http://www.shanwei.gov.cn/"],
+      ["东莞市", "http://www.dg.gov.cn/"],
+      ["中山市", "http://www.zs.gov.cn/"],
+      ["江门市", "http://www.jiangmen.gov.cn/"],
+      ["阳江市", "http://www.yangjiang.gov.cn/"],
+      ["湛江市", "http://www.zhanjiang.gov.cn/"],
+      ["茂名市", "http://www.maoming.gov.cn/"],
+      ["肇庆市", "http://www.zhaoqing.gov.cn/"],
+      ["清远市", "http://www.gdqy.gov.cn/"],
+      ["潮州市", "http://www.chaozhou.gov.cn/"],
+      ["揭阳市", "http://www.jieyang.gov.cn/"],
+      ["云浮市", "http://www.yunfu.gov.cn/"]
+    ]],
+    ["广西壮族自治区", "http://www.gxzf.gov.cn/", [
+      ["南宁市", "http://www.nanning.gov.cn/"],
+      ["柳州市", "http://www.liuzhou.gov.cn/"],
+      ["桂林市", "http://www.guilin.gov.cn/"],
+      ["梧州市", "http://www.wuzhou.gov.cn/"],
+      ["北海市", "http://www.beihai.gov.cn/"],
+      ["防城港市", "http://www.fcgs.gov.cn/"],
+      ["钦州市", "http://www.qinzhou.gov.cn/"],
+      ["贵港市", "http://www.gxgg.gov.cn/"],
+      ["玉林市", "http://www.yulin.gov.cn/"],
+      ["百色市", "http://www.baise.gov.cn/"],
+      ["贺州市", "http://www.gxhz.gov.cn/"],
+      ["河池市", "http://www.gxhc.gov.cn/"],
+      ["来宾市", "http://www.laibin.gov.cn/"],
+      ["崇左市", "http://www.chongzuo.gov.cn/"]
+    ]],
+    ["海南省", "http://www.hainan.gov.cn/", [
+      ["海口市", "http://www.haikou.gov.cn/"],
+      ["三亚市", "http://www.sanya.gov.cn/"],
+      ["三沙市", "http://www.sansha.gov.cn/"],
+      ["儋州市", "http://www.danzhou.gov.cn/"]
+    ]],
+
+    ["四川省", "http://www.sc.gov.cn/", [
+      ["成都市", "http://www.chengdu.gov.cn/", [
+        ["锦江区", "http://www.cdjinjiang.gov.cn/"],
+        ["青羊区", "http://www.cdqingyang.gov.cn/"],
+        ["金牛区", "http://www.jinniu.gov.cn/"],
+        ["武侯区", "http://www.cdwh.gov.cn/"],
+        ["成华区", "http://www.chenghua.gov.cn/"],
+        ["龙泉驿区", "http://www.longquanyi.gov.cn/"],
+        ["青白江区", "http://www.qbj.gov.cn/"],
+        ["新都区", "http://www.xindu.gov.cn/"],
+        ["温江区", "http://www.wenjiang.gov.cn/"],
+        ["双流区", "http://www.shuangliu.gov.cn/"],
+        ["郫都区", "http://www.pidu.gov.cn/"],
+        ["新津区", "http://www.xinjin.gov.cn/"],
+        ["都江堰市", "http://www.djy.gov.cn/"],
+        ["彭州市", "http://www.pengzhou.gov.cn/"],
+        ["邛崃市", "http://www.qionglai.gov.cn/"],
+        ["崇州市", "http://www.chongzhou.gov.cn/"],
+        ["简阳市", "http://www.jianyang.gov.cn/"],
+        ["金堂县", "http://www.jintang.gov.cn/"],
+        ["大邑县", "http://www.dayi.gov.cn/"],
+        ["蒲江县", "http://www.pujiang.gov.cn/"]
+      ]],
+      ["自贡市", "http://www.zg.gov.cn/"],
+      ["攀枝花市", "http://www.panzhihua.gov.cn/"],
+      ["泸州市", "http://www.luzhou.gov.cn/"],
+      ["德阳市", "http://www.deyang.gov.cn/"],
+      ["绵阳市", "http://www.my.gov.cn/"],
+      ["广元市", "http://www.cngy.gov.cn/"],
+      ["遂宁市", "http://www.suining.gov.cn/"],
+      ["内江市", "http://www.neijiang.gov.cn/"],
+      ["乐山市", "http://www.leshan.gov.cn/"],
+      ["南充市", "http://www.nanchong.gov.cn/"],
+      ["眉山市", "http://www.ms.gov.cn/"],
+      ["宜宾市", "http://www.yibin.gov.cn/"],
+      ["广安市", "http://www.guang-an.gov.cn/"],
+      ["达州市", "http://www.dazhou.gov.cn/"],
+      ["雅安市", "http://www.yaan.gov.cn/"],
+      ["巴中市", "http://www.cnbz.gov.cn/"],
+      ["资阳市", "http://www.ziyang.gov.cn/"],
+      ["阿坝州", "http://www.abazhou.gov.cn/"],
+      ["甘孜州", "http://www.gzz.gov.cn/"],
+      ["凉山州", "http://www.lsz.gov.cn/"]
+    ]],
+    ["贵州省", "http://www.guizhou.gov.cn/", [
+      ["贵阳市", "http://www.guiyang.gov.cn/"],
+      ["六盘水市", "http://www.gzlps.gov.cn/"],
+      ["遵义市", "http://www.zunyi.gov.cn/"],
+      ["安顺市", "http://www.anshun.gov.cn/"],
+      ["毕节市", "http://www.bijie.gov.cn/"],
+      ["铜仁市", "http://www.trs.gov.cn/"],
+      ["黔西南州", "http://www.qxn.gov.cn/"],
+      ["黔东南州", "http://www.qdn.gov.cn/"],
+      ["黔南州", "http://www.qiannan.gov.cn/"]
+    ]],
+    ["云南省", "http://www.yn.gov.cn/", [
+      ["昆明市", "http://www.km.gov.cn/"],
+      ["曲靖市", "http://www.qj.gov.cn/"],
+      ["玉溪市", "http://www.yuxi.gov.cn/"],
+      ["保山市", "http://www.baoshan.gov.cn/"],
+      ["昭通市", "http://www.zt.gov.cn/"],
+      ["丽江市", "http://www.lijiang.gov.cn/"],
+      ["普洱市", "http://www.puershi.gov.cn/"],
+      ["临沧市", "http://www.lincang.gov.cn/"],
+      ["楚雄州", "http://www.cxz.gov.cn/"],
+      ["红河州", "http://www.hh.gov.cn/"],
+      ["文山州", "http://www.ynws.gov.cn/"],
+      ["西双版纳州", "http://www.xsbn.gov.cn/"],
+      ["大理州", "http://www.dali.gov.cn/"],
+      ["德宏州", "http://www.dh.gov.cn/"],
+      ["怒江州", "http://www.nujiang.gov.cn/"],
+      ["迪庆州", "http://www.diqing.gov.cn/"]
+    ]],
+    ["西藏自治区", "http://www.xizang.gov.cn/", [
+      ["拉萨市", "http://www.lasa.gov.cn/"],
+      ["日喀则市", "http://www.rkz.gov.cn/"],
+      ["昌都市", "http://www.changdu.gov.cn/"],
+      ["林芝市", "http://www.linzhi.gov.cn/"],
+      ["山南市", "http://www.shannan.gov.cn/"],
+      ["那曲市", "http://www.naqu.gov.cn/"],
+      ["阿里地区", "http://www.al.gov.cn/"]
+    ]],
+
+    ["陕西省", "http://www.shaanxi.gov.cn/", [
+      ["西安市", "http://www.xa.gov.cn/", [
+        ["新城区", "http://www.xincheng.gov.cn/"],
+        ["碑林区", "http://www.beilin.gov.cn/"],
+        ["莲湖区", "http://www.lianhu.gov.cn/"],
+        ["雁塔区", "http://www.yanta.gov.cn/"],
+        ["灞桥区", "http://www.baqiao.gov.cn/"],
+        ["未央区", "http://www.weiyang.gov.cn/"],
+        ["阎良区", "http://www.yanliang.gov.cn/"],
+        ["临潼区", "http://www.lintong.gov.cn/"],
+        ["长安区", "http://www.changanqu.gov.cn/"],
+        ["高陵区", "http://www.gaoling.gov.cn/"],
+        ["鄠邑区", "http://www.huyi.gov.cn/"],
+        ["周至县", "http://www.zhouzhi.gov.cn/"],
+        ["蓝田县", "http://www.lantian.gov.cn/"]
+      ]],
+      ["铜川市", "http://www.tongchuan.gov.cn/"],
+      ["宝鸡市", "http://www.baoji.gov.cn/"],
+      ["咸阳市", "http://www.xianyang.gov.cn/"],
+      ["渭南市", "http://www.weinan.gov.cn/"],
+      ["延安市", "http://www.yanan.gov.cn/"],
+      ["汉中市", "http://www.hanzhong.gov.cn/"],
+      ["榆林市", "http://www.yl.gov.cn/"],
+      ["安康市", "http://www.ankang.gov.cn/"],
+      ["商洛市", "http://www.shangluo.gov.cn/"]
+    ]],
+    ["甘肃省", "http://www.gansu.gov.cn/", [
+      ["兰州市", "http://www.lanzhou.gov.cn/"],
+      ["嘉峪关市", "http://www.jyg.gansu.gov.cn/"],
+      ["金昌市", "http://www.jc.gansu.gov.cn/"],
+      ["白银市", "http://www.baiyin.gov.cn/"],
+      ["天水市", "http://www.tianshui.gov.cn/"],
+      ["武威市", "http://www.gswuwei.gov.cn/"],
+      ["张掖市", "http://www.zhangye.gov.cn/"],
+      ["平凉市", "http://www.pingliang.gov.cn/"],
+      ["酒泉市", "http://www.jiuquan.gov.cn/"],
+      ["庆阳市", "http://www.zgqingyang.gov.cn/"],
+      ["定西市", "http://www.dingxi.gov.cn/"],
+      ["陇南市", "http://www.longnan.gov.cn/"],
+      ["临夏州", "http://www.linxia.gov.cn/"],
+      ["甘南州", "http://www.gnzrmzf.gov.cn/"]
+    ]],
+    ["青海省", "http://www.qinghai.gov.cn/", [
+      ["西宁市", "http://www.xining.gov.cn/"],
+      ["海东市", "http://www.haidong.gov.cn/"],
+      ["海北州", "http://www.haibei.gov.cn/"],
+      ["黄南州", "http://www.huangnan.gov.cn/"],
+      ["海南州", "http://www.hainanzhou.gov.cn/"],
+      ["果洛州", "http://www.guoluo.gov.cn/"],
+      ["玉树州", "http://www.yushuzhou.gov.cn/"],
+      ["海西州", "http://www.haixi.gov.cn/"]
+    ]],
+    ["宁夏回族自治区", "http://www.nx.gov.cn/", [
+      ["银川市", "http://www.yinchuan.gov.cn/"],
+      ["石嘴山市", "http://www.shizuishan.gov.cn/"],
+      ["吴忠市", "http://www.wuzhong.gov.cn/"],
+      ["固原市", "http://www.nxgy.gov.cn/"],
+      ["中卫市", "http://www.nxzw.gov.cn/"]
+    ]],
+    ["新疆维吾尔自治区", "http://www.xinjiang.gov.cn/", [
+      ["乌鲁木齐市", "http://www.urumqi.gov.cn/"],
+      ["克拉玛依市", "http://www.klmy.gov.cn/"],
+      ["吐鲁番市", "http://www.tlf.gov.cn/"],
+      ["哈密市", "http://www.hami.gov.cn/"],
+      ["昌吉州", "http://www.cj.gov.cn/"],
+      ["博尔塔拉州", "http://www.xjboz.gov.cn/"],
+      ["巴音郭楞州", "http://www.xjbz.gov.cn/"],
+      ["阿克苏地区", "http://www.aks.gov.cn/"],
+      ["克孜勒苏州", "http://www.xjkz.gov.cn/"],
+      ["喀什地区", "http://www.kashi.gov.cn/"],
+      ["和田地区", "http://www.xjht.gov.cn/"],
+      ["伊犁州", "http://www.xjyl.gov.cn/"],
+      ["塔城地区", "http://www.xjtc.gov.cn/"],
+      ["阿勒泰地区", "http://www.xjalt.gov.cn/"],
+      ["石河子市", "http://www.shz.gov.cn/"],
+      ["阿拉尔市", "http://www.ale.gov.cn/"],
+      ["图木舒克市", "http://www.xjtmsk.gov.cn/"],
+      ["五家渠市", "http://www.wjq.gov.cn/"],
+      ["北屯市", "http://www.bts.gov.cn/"],
+      ["铁门关市", "http://www.tmg.gov.cn/"],
+      ["双河市", "http://www.sh.gov.cn/"],
+      ["可克达拉市", "http://www.kkdl.gov.cn/"],
+      ["昆玉市", "http://www.ky.gov.cn/"],
+      ["胡杨河市", "http://www.hyh.gov.cn/"]
+    ]],
+
+    ["香港特别行政区", "https://www.gov.hk/"],
+    ["澳门特别行政区", "https://www.gov.mo/"]
+  ]
+};
+
+/* ============================================================
+   URL 覆盖存储
+   ============================================================ */
+let urlOverrides = {};
+try {
+  urlOverrides = JSON.parse(localStorage.getItem('gov-url-overrides') || '{}');
+} catch (e) { urlOverrides = {}; }
+
+function applyOverride(url) { return urlOverrides[url] || url; }
+function saveOverride(oldUrl, newUrl) {
+  urlOverrides[oldUrl] = newUrl;
+  try { localStorage.setItem('gov-url-overrides', JSON.stringify(urlOverrides)); } catch (e) {}
+}
+
+/* ============================================================
+   DOM 引用
+   ============================================================ */
+const colCentral  = document.getElementById('col-central');
+const colProvince = document.getElementById('col-province');
+const colCity     = document.getElementById('col-city');
+const metaCentral  = document.getElementById('central-meta');
+const metaProvince = document.getElementById('province-meta');
+const metaCity     = document.getElementById('city-meta');
+
+/* ============================================================
+   编辑锁定
+   ============================================================ */
+function setLock(locked) {
+  document.body.dataset.edit = locked ? 'locked' : 'unlocked';
+
+  const label = document.getElementById('lock-label');
+  const icon  = document.getElementById('lock-icon');
+  const btn   = document.getElementById('lock-btn');
+
+  if (label) label.textContent = locked ? '锁定' : '解锁';
+  if (icon)  icon.textContent  = locked ? '🔒' : '🔓';
+  if (btn) {
+    btn.title = locked
+      ? '已锁定：编辑按钮隐藏，点击解锁'
+      : '已解锁：可编辑网址，点击锁定';
+    btn.classList.toggle('is-locked', locked);
+    btn.classList.toggle('is-unlocked', !locked);
+  }
+
+  // 重新锁定时，自动取消所有正在进行的编辑
+  if (locked) {
+    document.querySelectorAll('.item.editing').forEach(el => {
+      if (typeof el._cancelEdit === 'function') el._cancelEdit();
+    });
+  }
+}
+
+function toggleLock() {
+  const isLocked = document.body.dataset.edit === 'locked';
+  setLock(!isLocked);   // 修正：锁定时解锁，解锁时锁定
+}
+
+/* ============================================================
+   渲染列表
+   ============================================================ */
+function renderList(container, nodes, level, metaEl) {
+  container.innerHTML = '';
+  if (metaEl) metaEl.textContent = String(nodes ? nodes.length : 0);
+
+  if (!nodes || !nodes.length) {
+    const d = document.createElement('div');
+    d.className = 'empty';
+    d.textContent = '暂无下级单位';
+    container.appendChild(d);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  nodes.forEach(node => frag.appendChild(createItem(node, level)));
+  container.appendChild(frag);
+
+  container.classList.remove('fade-in');
+  void container.offsetWidth;
+  container.classList.add('fade-in');
+}
+
+function setEmpty(container, text, metaEl, metaText) {
+  container.innerHTML = '';
+  const d = document.createElement('div');
+  d.className = 'empty';
+  d.textContent = text;
+  container.appendChild(d);
+  if (metaEl) {
+    metaEl.textContent = metaText || '待选择';
+    metaEl.classList.remove('has-value');
+  }
+}
+
+/* ============================================================
+   创建条目
+   ============================================================ */
+function createItem(node, level) {
+  const name = node[0];
+  const rawUrl = node[1] || '';
+  const children = node[2] || [];
+  const hasChildren = children.length > 0;
+  const url = applyOverride(rawUrl);
+
+  const el = document.createElement('div');
+  el.className = 'item' + (hasChildren ? ' has-children' : '');
+  el.dataset.level = String(level);
+
+  // 名称（用内部 span 保证省略号生效）
+  const nameEl = document.createElement('span');
+  nameEl.className = 'item-name';
+  const txtEl = document.createElement('span');
+  txtEl.className = 'txt';
+  txtEl.textContent = name;
+  nameEl.appendChild(txtEl);
+  nameEl.title = name + (url ? '  ·  ' + url : '');
+
+  const acts = document.createElement('span');
+  acts.className = 'item-acts';
+
+  // ↗ 打开按钮
+  const openBtn = document.createElement('a');
+  openBtn.className = 'mini open';
+  openBtn.href = url;
+  openBtn.target = '_blank';
+  openBtn.rel = 'noopener noreferrer';
+  openBtn.textContent = '↗';
+  openBtn.title = '在新窗口打开';
+  openBtn.addEventListener('click', e => e.stopPropagation());
+
+  // ✎ 编辑按钮
+  const editBtn = document.createElement('button');
+  editBtn.className = 'mini edit';
+  editBtn.type = 'button';
+  editBtn.textContent = '✎';
+  editBtn.title = '编辑网址';
+  editBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    startEdit(el, openBtn);
+  });
+
+  acts.appendChild(openBtn);
+  acts.appendChild(editBtn);
+  el.appendChild(nameEl);
+  el.appendChild(acts);
+
+  el.addEventListener('click', () => {
+    if (el.classList.contains('editing')) return;
+    if (hasChildren && level === 2) {
+      selectProvince(node, el);
+    } else if (openBtn.href) {
+      window.open(openBtn.href, '_blank', 'noopener');
+    }
+  });
+
+  queueCheck(openBtn);
+  return el;
+}
+
+/* ============================================================
+   选中省级 → 填充地市级
+   ============================================================ */
+function selectProvince(node, el) {
+  const parent = el.parentElement;
+  if (parent) {
+    parent.querySelectorAll('.item.active').forEach(x => x.classList.remove('active'));
+  }
+  el.classList.add('active');
+
+  const children = node[2] || [];
+  if (children.length) {
+    renderList(colCity, children, 3, null);
+    metaCity.textContent = node[0] + ' · ' + children.length;
+    metaCity.classList.add('has-value');
+  } else {
+    setEmpty(colCity, '该行政区暂无地市级单位', metaCity, node[0] + ' · 0');
+    metaCity.classList.add('has-value');
+  }
+
+  if (window.innerWidth <= 720) {
+    const col = colCity.closest('.col');
+    if (col) col.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+/* ============================================================
+   编辑网址
+   ============================================================ */
+function startEdit(itemEl, linkEl) {
+  if (document.body.dataset.edit === 'locked') return;   // 锁定时禁止编辑
+  if (itemEl.classList.contains('editing')) return;
+  itemEl.classList.add('editing');
+
+  const nameEl = itemEl.querySelector('.item-name');
+  const actsEl = itemEl.querySelector('.item-acts');
+  const currentUrl = linkEl.href;
+
+  nameEl.style.display = 'none';
+  actsEl.style.display = 'none';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'edit-wrap';
+
+  const input = document.createElement('input');
+  input.className = 'url-input';
+  input.type = 'text';
+  input.value = currentUrl;
+  input.placeholder = 'https://...';
+  input.spellcheck = false;
+
+  const ok = document.createElement('button');
+  ok.className = 'mini ok';
+  ok.type = 'button';
+  ok.textContent = '✓';
+  ok.title = '保存';
+
+  const no = document.createElement('button');
+  no.className = 'mini no';
+  no.type = 'button';
+  no.textContent = '✕';
+  no.title = '取消';
+
+  wrap.appendChild(input);
+  wrap.appendChild(ok);
+  wrap.appendChild(no);
+  itemEl.appendChild(wrap);
+
+  input.focus();
+  input.select();
+
+  function finish(save) {
+    if (save) {
+      let v = input.value.trim();
+      if (v) {
+        if (!/^https?:\/\//i.test(v)) v = 'http://' + v;
+        if (v !== currentUrl) {
+          saveOverride(currentUrl, v);
+          linkEl.href = v;
+          linkEl.classList.remove('broken');
+          updateRawData(currentUrl, v);
+        }
+      }
+    }
+    wrap.remove();
+    nameEl.style.display = '';
+    actsEl.style.display = '';
+    itemEl.classList.remove('editing');
+    delete itemEl._cancelEdit;
+  }
+
+  // 供“重新锁定”时外部调用取消编辑
+  itemEl._cancelEdit = () => finish(false);
+
+  ok.addEventListener('click', e => { e.stopPropagation(); finish(true); });
+  no.addEventListener('click', e => { e.stopPropagation(); finish(false); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+    if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+  });
+  input.addEventListener('click', e => e.stopPropagation());
+}
+
+function updateRawData(oldUrl, newUrl) {
+  function walk(nodes) {
+    for (const node of nodes) {
+      if (node[1] === oldUrl) node[1] = newUrl;
+      if (node[2]) walk(node[2]);
+    }
+  }
+  walk(DATA.central);
+  walk(DATA.provinces);
+}
+
+/* ============================================================
+   链接检测（限流）
+   ============================================================ */
+const checkQueue = [];
+let activeChecks = 0;
+const MAX_CONCURRENT = 5;
+const TIMEOUT_MS = 6000;
+
+function queueCheck(linkEl) {
+  checkQueue.push(linkEl);
+  processQueue();
+}
+
+function processQueue() {
+  while (checkQueue.length && activeChecks < MAX_CONCURRENT) {
+    const el = checkQueue.shift();
+    activeChecks++;
+    checkLink(el).finally(() => {
+      activeChecks--;
+      setTimeout(processQueue, 60);
+    });
+  }
+}
+
+async function checkLink(el) {
+  const url = el.href;
+  if (!url || el.dataset.checked === '1') return;
+  el.dataset.checked = '1';
+
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    await fetch(url, {
+      method: 'HEAD',
+      mode: 'no-cors',
+      signal: ctrl.signal,
+      redirect: 'follow',
+      cache: 'no-store'
+    });
+    clearTimeout(timer);
+  } catch (e) {
+    el.classList.add('broken');
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.mini.open');
+  if (btn && btn.classList.contains('broken')) {
+    setTimeout(() => btn.classList.remove('broken'), 800);
+  }
+});
+
+/* ============================================================
+   时钟（5 种样式）
+   ============================================================ */
+const CLOCK_LABELS = ['标准', '数字', '日历', '双行', '极简'];
+
+function updateClock() {
+  const now = new Date();
+  const style = document.body.dataset.clock || '3';
+  const clock = document.getElementById('clock');
+  if (!clock) return;
+
+  const pad = n => String(n).padStart(2, '0');
+  const y = now.getFullYear();
+  const mo = pad(now.getMonth() + 1);
+  const d = pad(now.getDate());
+  const h = pad(now.getHours());
+  const mi = pad(now.getMinutes());
+  const s = pad(now.getSeconds());
+  const wd = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
+
+  let html = '';
+  switch (style) {
+    case '1':
+      html = `<div class="c1">${y}-${mo}-${d} ${h}:${mi}:${s}</div>`;
+      break;
+    case '2':
+      html = `<div class="c2">${h}:${mi}:${s}</div>`;
+      break;
+    case '3':
+      html = `<div class="c3">${y}年${mo}月${d}日 星期${wd}<br><span class="time">${h}:${mi}:${s}</span></div>`;
+      break;
+    case '4':
+      html = `<div class="c4"><span class="date">${y}/${mo}/${d}</span><span class="time">${h}:${mi}:${s}</span></div>`;
+      break;
+    case '5':
+      html = `<div class="c5">${h}:${mi}</div>`;
+      break;
+  }
+  clock.innerHTML = html;
+}
+
+function cycleClock() {
+  const cur = parseInt(document.body.dataset.clock || '1', 10);
+  const next = cur >= 5 ? 1 : cur + 1;
+  document.body.dataset.clock = String(next);
+  document.getElementById('clock-label').textContent = CLOCK_LABELS[next - 1];
+  try { localStorage.setItem('gov-clock', String(next)); } catch (e) {}
+  updateClock();
+}
+
+/* ============================================================
+   主题（5 种样式）
+   ============================================================ */
+const THEME_LABELS = ['明亮', '暗色', '暖阳', '自然', '优雅'];
+
+function cycleTheme() {
+  const cur = parseInt(document.body.dataset.theme || '1', 10);
+  const next = cur >= 5 ? 1 : cur + 1;
+  document.body.dataset.theme = String(next);
+  document.getElementById('theme-label').textContent = THEME_LABELS[next - 1];
+  try { localStorage.setItem('gov-theme', String(next)); } catch (e) {}
+}
+
+/* ============================================================
+   初始化
+   ============================================================ */
+(function init() {
+  try {
+    const t = localStorage.getItem('gov-theme');
+    if (t && +t >= 1 && +t <= 5) {
+      document.body.dataset.theme = t;
+      document.getElementById('theme-label').textContent = THEME_LABELS[+t - 1];
+    }
+    const c = localStorage.getItem('gov-clock');
+    if (c && +c >= 1 && +c <= 5) {
+      document.body.dataset.clock = c;
+      document.getElementById('clock-label').textContent = CLOCK_LABELS[+c - 1];
+    }
+  } catch (e) {}
+
+  // 每次打开都默认锁定（不持久化）
+  setLock(true);
+
+  renderList(colCentral, DATA.central, 1, metaCentral);
+  renderList(colProvince, DATA.provinces, 2, metaProvince);
+  setEmpty(colCity, '← 请先选择省级行政区', metaCity, '待选择');
+
+  updateClock();
+  setInterval(updateClock, 1000);
+})();
+</script>
+
+</body></html>
